@@ -1,0 +1,5 @@
+source="auth_events.log" PRIVILEGE_CHANGE
+| rex "user=(?<user>\S+)"
+| rex "src_ip=(?<src_ip>\S+)"
+| rex "action=(?<action>\S+)"
+| table _time user src_ip action

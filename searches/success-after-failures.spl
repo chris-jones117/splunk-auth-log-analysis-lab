@@ -1,0 +1,5 @@
+source="auth_events.log" (LOGIN_FAILED OR LOGIN_SUCCESS)
+| rex "user=(?<user>\S+)"
+| rex "src_ip=(?<src_ip>\S+)"
+| transaction user src_ip startswith="LOGIN_FAILED" endswith="LOGIN_SUCCESS"
+| search eventcount >= 2

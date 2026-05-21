@@ -1,0 +1,6 @@
+source="auth_events.log" LOGIN_FAILED
+| rex "user=(?<user>\S+)"
+| rex "src_ip=(?<src_ip>\S+)"
+| stats count by user src_ip
+| where count >= 5
+| sort -count
